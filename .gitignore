@@ -1,0 +1,13 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.expo/
+.next/
+dist/
+build/
+.vscode/
+.kiro/
+.vercel/
+*.tsbuildinfo
+.DS_Store
