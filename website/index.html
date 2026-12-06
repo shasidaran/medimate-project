@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>MediMate — Book Your Doctor Any Time Anywhere</title>
-<meta name="description" content="MediMate responsive interactive doctor booking website. Hard-coded, fast, no empty states." />
+<title>Sign in — MediMate</title>
+<meta name="description" content="Sign in or create a MediMate account." />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,428 +12,96 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236C4DF6'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>+</text></svg>" />
 </head>
 <body>
-<div class="bg-scene" aria-hidden="true">
-  <div class="blob b1"></div>
-  <div class="blob b2"></div>
-  <div class="blob b3"></div>
-  <div class="grid-overlay"></div>
-  <div class="float-shape s1"></div>
-  <div class="float-shape s2"></div>
-  <div class="float-shape s3"></div>
-</div>
-<div id="cursorGlow"></div>
-<div id="toastWrap"></div>
-
-<!-- TOP NAV -->
-<header class="nav" id="topNav">
-  <div class="nav-inner">
-    <a href="#home" class="logo tap" data-tilt-sm>
-      <span class="logo-mark">✚</span>
-      <span class="logo-text">Medi<b>Mate</b></span>
-    </a>
-    <nav class="nav-links" id="navLinks">
-      <a href="#home" class="tap active" data-nav="home">Home</a>
-      <a href="#doctors" class="tap" data-nav="doctors">Doctors</a>
-      <a href="#appointments" class="tap" data-nav="appointments">Appointments</a>
-      <a href="#saved" class="tap" data-nav="saved">Saved</a>
-      <a href="#chat" class="tap" data-nav="chat">Chat</a>
-      <a href="#doctor-profile" class="tap" data-nav="doctor-profile">Profile</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="icon-btn tap" id="searchToggleBtn" aria-label="Search">⌕</button>
-      <button class="icon-btn tap has-dot" id="notifBtn" aria-label="Notifications">🔔</button>
-      <a href="#home" class="btn-primary tap magnetic" id="getStartedTop">Get Started →</a>
-      <button class="hamburger tap" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+<main class="auth-screen" aria-labelledby="authTitle">
+  <section class="auth-promo" aria-label="MediMate introduction">
+    <header class="auth-brand-row">
+      <a href="/" class="auth-brand" aria-label="MediMate sign in">
+        <span class="auth-brand-mark" aria-hidden="true">+</span>
+        <span>Medi<span>Mate</span></span>
+      </a>
+    </header>
+    <div class="auth-promo-copy">
+      <h2>Your health,<br><span>one step closer.</span></h2>
+      <p>Sign in to manage appointments<br class="desktop-break"> and connect with trusted care.</p>
     </div>
-  </div>
-  <div class="nav-search" id="navSearch">
-    <span>⌕</span>
-    <input id="globalSearch" type="text" placeholder="Looking for Doctors? Search by name or department…" autocomplete="off" />
-    <button class="tap" id="clearSearch">✕</button>
-  </div>
-</header>
-
-<main>
-<!-- ============ HERO / ONBOARDING ============ -->
-<section id="home" class="hero section">
-  <div class="container hero-grid">
-    <div class="hero-copy reveal">
-      <div class="hero-badges">
-        <div class="mini-card tilt tap" data-tilt>✓ &nbsp; Caring from Afar.<br><b>Your health, our priority</b></div>
-        <div class="mini-card ghost">Sample doctor directory · appointment requests · AI wellness assistant</div>
-      </div>
-      <h1 class="h1">Book Your Doctor <span class="grad">Any Time</span> Any where!</h1>
-      <p class="sub">Browse sample directory profiles, submit an appointment request, and use the AI assistant for general wellness information.</p>
-      <div class="cta-row">
-        <button class="btn-primary big tap magnetic" data-book-doctor="Dr. Weber Micheal">Get Started</button>
-        <button class="btn-ghost big tap magnetic" id="demoCallBtn"><span class="play">▶</span> Book a video visit</button>
-      </div>
-      <div class="hero-stats">
-        <div class="stat tap" data-tilt-sm><b>Sample</b><span>directory data</span></div>
-        <div class="stat tap" data-tilt-sm><b>AI</b><span>wellness assistant</span></div>
-        <div class="stat tap" data-tilt-sm><b>Requests</b><span>saved to your guest account</span></div>
-      </div>
-      <div class="avatar-stack tap">
-        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="patient" loading="lazy" onerror="this.style.display='none'"/>
-        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="patient" loading="lazy" onerror="this.style.display='none'"/>
-        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="patient" loading="lazy" onerror="this.style.display='none'"/>
-        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="patient" loading="lazy" onerror="this.style.display='none'"/>
-        <em>Illustrative interface preview</em>
-      </div>
+    <div class="auth-illustration" aria-hidden="true">
+      <svg viewBox="0 0 640 430" role="presentation" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 205c86-16 112-66 207-50 86 14 112 74 203 48 89-25 129-73 230-38v265H0V205Z" fill="#D9F5F0"/>
+        <path d="M0 276c93-41 147-10 232 18 105 34 191-49 285-36 45 6 80 29 123 26v146H0V276Z" fill="#C5EDE8"/>
+        <circle cx="92" cy="177" r="44" fill="#B5EAE1"/>
+        <rect x="70" y="156" width="44" height="42" rx="9" fill="#009B86"/>
+        <path d="M80 149v15m24-15v15M70 169h44M82 179h5m12 0h5m-22 9h5m12 0h5" stroke="#E8FFFB" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="438" cy="102" r="41" fill="#B5EAE1"/>
+        <path d="M438 133s-27-17-27-35c0-15 18-21 27-7 9-14 27-8 27 7 0 18-27 35-27 35Z" fill="#009B86"/>
+        <path d="M419 102h10l6-11 8 24 7-14h14" fill="none" stroke="#E8FFFB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="536" cy="168" r="35" fill="#B5EAE1"/>
+        <path d="M536 146 557 154v17c0 14-9 24-21 30-12-6-21-16-21-30v-17l21-8Z" fill="#009B86"/>
+        <path d="M532 158h8v8h8v8h-8v8h-8v-8h-8v-8h8Z" fill="#fff"/>
+        <path d="M34 238c-22-20-24-43-13-61 25 6 39 21 41 45-12-15-22-23-33-28 15 20 24 42 21 69Zm45-19c5-25 22-38 43-37 5 24-2 42-21 56 8-17 11-30 10-42-10 23-25 42-47 51Z" fill="#45B9A7"/>
+        <path d="M94 288c-8-50 1-78 19-101" fill="none" stroke="#168E7E" stroke-width="6" stroke-linecap="round"/>
+        <path d="M192 216c0-36 28-63 66-63 41 0 69 28 69 68v84H192v-89Z" fill="#fff" stroke="#D8E9EF" stroke-width="5"/>
+        <path d="M233 206h52l28 99H206l27-99Z" fill="#0BA995"/>
+        <path d="M231 203c2 22 17 35 29 35 14 0 28-13 30-35" fill="#F2B69A"/>
+        <path d="M210 304c-8 39-2 73 18 96h89c17-24 22-57 14-96l-26-96h-79l-16 96Z" fill="#F9FCFD" stroke="#D8E9EF" stroke-width="5"/>
+        <path d="M231 217c-25 13-38 39-40 77l-7 77c-1 10 5 16 15 16h23l11-111m57-59c25 15 38 39 42 77l7 77c1 10-5 16-15 16h-21l-11-111" fill="none" stroke="#193C5A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M250 183c-21-8-34-27-34-51 0-31 20-52 51-52 30 0 49 19 49 49 0 28-18 50-43 57l-23-3Z" fill="#F1B493"/>
+        <path d="M211 131c-4-43 20-72 60-72 36 0 58 26 54 62-13-7-25-20-32-37-14 20-41 31-79 32l-3 15Z" fill="#352923"/>
+        <path d="M217 104c10-35 42-51 74-38m-65 8c-12 9-18 25-16 42m87-45c12 8 19 20 20 38" fill="none" stroke="#4A342B" stroke-width="11" stroke-linecap="round"/>
+        <ellipse cx="243" cy="130" rx="4" ry="6" fill="#172B43"/>
+        <ellipse cx="281" cy="128" rx="4" ry="6" fill="#172B43"/>
+        <path d="M253 151c9 8 20 8 28-1" fill="none" stroke="#A94F46" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="304" cy="288" r="13" fill="#DDEAF0" stroke="#193C5A" stroke-width="5"/>
+        <path d="M197 265c13-2 24 7 26 20m108-19c-12-2-22 6-25 18" fill="none" stroke="#193C5A" stroke-width="7"/>
+        <path d="M393 257c0-39 28-65 69-65 42 0 70 27 70 68v93H393v-96Z" fill="#3CBAA5"/>
+        <path d="M408 357c-13 24-22 48-23 74h169c-3-31-13-58-32-79l-114 5Z" fill="#46C4AE"/>
+        <path d="M440 206c0 20 11 33 24 33 14 0 27-14 27-34" fill="#DFA287"/>
+        <path d="M425 218c-10-19-9-46 6-64 12-15 31-22 53-18 27 5 42 25 40 53-1 19-12 33-27 43-4-18-15-28-28-34-14 12-29 18-44 20Z" fill="#3D2B27"/>
+        <path d="M434 214c1 27 14 48 34 50 21 2 39-20 41-48" fill="#E9AD91"/>
+        <path d="M434 202c11-4 22-12 30-22 12 13 30 21 54 21l4-16c-6-27-25-42-51-43-33-1-54 21-53 53l16 7Z" fill="#3D2B27"/>
+        <ellipse cx="454" cy="217" rx="4" ry="6" fill="#172B43"/>
+        <ellipse cx="486" cy="217" rx="4" ry="6" fill="#172B43"/>
+        <path d="M460 237c8 7 17 7 25 0" fill="none" stroke="#B75E55" stroke-width="4" stroke-linecap="round"/>
+        <path d="M395 354c-19 5-30 15-30 30 0 10 8 15 18 11l29-12m109-28c22 8 33 20 33 35 0 9-9 13-19 8l-29-17" fill="#E9AD91"/>
+        <path d="M328 254h23m-11-11v23" stroke="#54C6B3" stroke-width="9" stroke-linecap="round"/>
+        <path d="M0 394c87-32 174 8 260 16 113 10 217-30 380-5v25H0v-36Z" fill="#55B9AE"/>
+      </svg>
     </div>
-
-    <div class="hero-phones reveal" id="heroPhones">
-      <!-- Main phone replica -->
-      <div class="phone main-phone tilt" data-tilt>
-        <div class="phone-notch"></div>
-        <div class="phone-screen">
-          <div class="app-top">
-            <div class="user-row">
-              <img class="avatar" src="https://randomuser.me/api/portraits/men/11.jpg" alt="Kevin Merico" onerror="this.src='data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><circle cx=%2750%27 cy=%2750%27 r=%2750%27 fill=%27%236C4DF6%27/><text x=%2750%27 y=%2765%27 font-size=%2740%27 text-anchor=%27middle%27 fill=%27white%27>K</text></svg>'"/>
-              <div><small>Hello</small><b>Kevin Merico!</b></div>
-              <span class="grid-icon tap">⁞⁞</span>
-            </div>
-            <label class="app-search tap"><b>Looking for Doctors?</b><span>Search by name or department</span><i>⌕</i></label>
-            <div class="promo-carousel" id="promoCarousel">
-              <div class="promo-track">
-                <div class="promo-slide active">
-                  <div class="promo-text"><span class="off"><b>BOOK</b><br>REQUEST</span><p>Send an appointment request to a listed provider.</p><button class="tap" data-book-doctor="Dr. Weber Micheal">Get Started</button></div>
-                  <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80&auto=format&fit=crop" alt="Doctor" loading="lazy" onerror="this.style.display='none'"/>
-                </div>
-                <div class="promo-slide">
-                  <div class="promo-text"><span class="off"><b>VIDEO</b><br>VISIT</span><p>Request a video appointment with a listed provider.</p><button class="tap" id="promoVideoBtn">Book a video visit</button></div>
-                  <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80&auto=format&fit=crop" alt="Doctor" loading="lazy" onerror="this.style.display='none'"/>
-                </div>
-                <div class="promo-slide">
-                  <div class="promo-text"><span class="off"><b>AI</b><br>ASSISTANT</span><p>Get general wellness information from the AI assistant.</p><button class="tap" data-goto="chat">Explore</button></div>
-                  <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80&auto=format&fit=crop" alt="Doctor" loading="lazy" onerror="this.style.display='none'"/>
-                </div>
-              </div>
-              <div class="dots"><span class="on"></span><span></span><span></span></div>
-            </div>
-            <div class="spec-row">
-              <button class="spec tap active">🫀<span>Cardiology</span></button>
-              <button class="spec tap">📍<span>Paediatrics</span></button>
-              <button class="spec tap">🩺<span>Urology</span></button>
-              <button class="spec tap">🔬<span>Oncology</span></button>
-              <button class="spec tap">🧴<span>Dermatology</span></button>
-            </div>
-            <div class="row-head"><b>Sample directory profile</b><a class="tap" data-goto="doctors">See All</a></div>
-            <div class="visit-card"><div><b>Browse sample directory profiles</b><small>Details and credentials are unverified.</small></div></div>
-            <div class="row-head"><b>Appointment requests</b><a class="tap" data-goto="appointments">See All</a></div>
-            <div class="sched-mini tap" data-goto="appointments"><span>📅 Your saved requests</span><i>→</i></div>
-          </div>
-        </div>
+  </section>
+  <section class="auth-panel" aria-label="Sign in">
+    <div class="auth-tagline">Better care. Healthier you. <span aria-hidden="true">〰</span></div>
+    <form class="auth-card" id="authForm">
+      <h1 id="authTitle">Welcome back</h1>
+      <p class="auth-description" id="authDescription">Sign in to your MediMate account</p>
+      <div class="auth-field auth-name-field hidden" id="authNameField">
+        <label for="authName">Full name</label>
+        <input id="authName" name="name" type="text" maxlength="255" autocomplete="name" />
       </div>
-      <!-- trust chips under phone -->
-      <div class="phone-trust reveal">
-        <span>Sample profiles · credentials unverified</span>
-        <span>Appointment requests saved online</span>
-        <span>Live video calls not available</span>
+      <div class="auth-field auth-email-field">
+        <label for="authEmail">Email address</label>
+        <input id="authEmail" name="email" type="email" maxlength="255" autocomplete="email" placeholder="you@example.com" required />
+        <small class="email-feedback hidden" id="authEmailFeedback" aria-live="polite"></small>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SPECIALTIES + HOME APP ============ -->
-<section class="section tight" id="app-home">
-  <div class="container">
-    <div class="sec-head reveal">
-      <div><p class="eyebrow">● Railway-connected directory</p><h2>Explore MediMate</h2><p class="muted">Doctor data and appointment requests are loaded from your Railway backend.</p></div>
-      <div class="filter-pills" id="specialtyPills">
-        <button class="pill tap active" data-spec="all">All</button>
-        <button class="pill tap" data-spec="Cardiology">🫀 Cardiology</button>
-        <button class="pill tap" data-spec="Paediatrics">📍 Paediatrics</button>
-        <button class="pill tap" data-spec="Urology">🩺 Urology</button>
-        <button class="pill tap" data-spec="Oncology">🔬 Oncology</button>
-        <button class="pill tap" data-spec="Dermatology">🧴 Dermatology</button>
-        <button class="pill tap" data-spec="Neurology">🧠 Neurology</button>
-        <button class="pill tap" data-spec="Radiology">🦴 Radiology</button>
+      <div class="auth-field">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+        <ul class="password-rules hidden" id="authPasswordRules" aria-label="Password requirements" aria-live="polite">
+          <li class="password-rule is-invalid" data-rule="length"><span class="password-rule-icon" aria-hidden="true">✕</span>At least 8 characters</li>
+          <li class="password-rule is-invalid" data-rule="uppercase"><span class="password-rule-icon" aria-hidden="true">✕</span>One uppercase letter</li>
+          <li class="password-rule is-invalid" data-rule="number"><span class="password-rule-icon" aria-hidden="true">✕</span>One number</li>
+          <li class="password-rule is-invalid" data-rule="symbol"><span class="password-rule-icon" aria-hidden="true">✕</span>One special symbol</li>
+        </ul>
+        <small class="password-hint hidden" id="authPasswordHint">These rules apply to new accounts. Existing accounts can sign in with their current password.</small>
       </div>
-    </div>
-
-    <div class="home-grid">
-      <div class="card glass tilt reveal" data-tilt>
-        <div class="row-head"><b>My Recent Visit</b><button class="link tap" data-goto="doctors">See All</button></div>
-        <div class="h-scroll" id="recentVisits">
-          <article class="visit-lg tap" data-tilt-sm data-open-profile="Dr. Weber Micheal" data-spec-card="Neurology">
-            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80&auto=format&fit=crop" alt="Weber" loading="lazy" onerror="this.style.display='none'"/>
-            <div class="visit-body"><b>Dr. Weber Micheal</b><small>⭐ 5.0 (1120)</small><span class="tag">🧠 Neurology Specialist · 6+ years</span><div class="visit-foot"><span>$85 / session</span><button class="tap" data-book-doctor="Dr. Weber Micheal">Book</button></div></div>
-          </article>
-          <article class="visit-lg tap" data-tilt-sm data-open-profile="Dr. Sarah Johnson" data-spec-card="Radiology">
-            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80&auto=format&fit=crop" alt="Sarah" loading="lazy" onerror="this.style.display='none'"/>
-            <div class="visit-body"><b>Dr. Sarah Johnson</b><small>⭐ 4.8 (940)</small><span class="tag">🦴 Radiology Specialist · 8+ years</span><div class="visit-foot"><span>$120 / session</span><button class="tap" data-book-doctor="Dr. Sarah Johnson">Book</button></div></div>
-          </article>
-          <article class="visit-lg tap" data-tilt-sm data-open-profile="Dr. Luca Thompson" data-spec-card="Cardiology">
-            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&q=80&auto=format&fit=crop" alt="Luca" loading="lazy" onerror="this.style.display='none'"/>
-            <div class="visit-body"><b>Dr. Luca Thompson</b><small>⭐ 4.9 (1502)</small><span class="tag">🫀 Cardiology Specialist · 12+ years</span><div class="visit-foot"><span>$150 / session</span><button class="tap" data-book-doctor="Dr. Luca Thompson">Book</button></div></div>
-          </article>
-        </div>
-      </div>
-      <div class="card glass tilt reveal" data-tilt>
-        <div class="row-head"><b>My Checkup Schedule</b><button class="link tap" data-goto="appointments">See All</button></div>
-        <ul class="schedule-list" id="scheduleList"><li><div><b>Your saved appointment requests</b><small>Book an appointment to see it here.</small></div></li></ul>
-        <div class="bottom-tabs">
-          <span class="tap active">🏠</span><span class="tap" data-goto="appointments">📅</span><span class="tap" data-goto="saved">💜</span><span class="tap" data-goto="chat">💬</span><span class="tap" data-goto="doctor-profile">👤</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ HOW IT WORKS ============ -->
-<section class="section tight" id="how">
-  <div class="container">
-    <div class="sec-head reveal"><div><p class="eyebrow">● Simple as 1 · 2 · 3</p><h2>How MediMate works</h2><p class="muted">Browse sample directory profiles, submit an appointment request, or ask the AI assistant general wellness questions.</p></div></div>
-    <div class="steps">
-      <article class="step-card tilt tap reveal" data-tilt><span class="num">1</span><div class="step-ic">🔍</div><h3>Browse the directory</h3><p>Doctor profiles load from MediMate’s Railway database. The current profiles are samples and are not verified providers.</p><button class="btn-ghost tap" data-goto="doctors">Browse doctors →</button></article>
-      <article class="step-card tilt tap reveal" data-tilt><span class="num">2</span><div class="step-ic">📅</div><h3>Request an appointment</h3><p>Submit your preferred visit time and type. Requests are saved to your guest account; confirm provider availability separately.</p><button class="btn-ghost tap" data-book-doctor="Dr. Weber Micheal">Book a slot →</button></article>
-      <article class="step-card tilt tap reveal" data-tilt><span class="num">3</span><div class="step-ic">✦</div><h3>Ask the AI assistant</h3><p>Get general wellness information. It is not a clinician and does not provide diagnoses or replace professional care.</p><button class="btn-ghost tap" data-goto="chat">Open assistant →</button></article>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DOCTORS ============ -->
-<section id="doctors" class="section">
-  <div class="container">
-    <div class="sec-head reveal"><div><p class="eyebrow">● Doctor directory — sample profiles</p><h2>Meet our doctors</h2><p class="muted"><span id="docCount">Loading…</span> sample profiles. Credentials and availability have not been verified.</p></div>
-    <div class="doc-search"><span>⌕</span><input id="doctorSearch" placeholder="Search Dr. Weber, Neurology, Cardiology…" /><button class="btn-primary tap" id="findBtn">Find</button></div></div>
-    <div class="doc-grid" id="doctorGrid">
-      <!-- Doctor cards load from the Railway API. -->
-      <article class="doc-card tilt tap reveal" data-tilt data-spec-card="Neurology" data-name="Dr. Weber Micheal">
-        <div class="doc-media"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=500&q=80&auto=format&fit=crop" alt="Dr Weber Micheal" loading="lazy" onerror="this.style.display='none'"/><span class="online">● Online</span><button class="heart tap saved" data-save="Dr. Weber Micheal" aria-label="save">♥</button></div>
-        <div class="doc-body"><small class="spec-tag">🧠 Neurology</small><h3>Dr. Weber Micheal</h3><p>⭐ 5.0 (1120) · 12 years</p><p class="fee">$85 <span>/session</span></p><div class="doc-btns"><button class="btn-primary tap" data-book-doctor="Dr. Weber Micheal">Book Now</button><button class="btn-ghost tap" data-open-profile="Dr. Weber Micheal">Profile</button><button class="btn-ghost tap" data-chat-doctor="Dr. Weber Micheal">💬</button></div></div>
-      </article>
-      <article class="doc-card tilt tap reveal" data-tilt data-spec-card="Neurology" data-name="Dr. Elizabeth Blackwell">
-        <div class="doc-media"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500&q=80&auto=format&fit=crop" alt="Dr Elizabeth Blackwell" loading="lazy" onerror="this.style.display='none'"/><span class="online">● Online</span><button class="heart tap" data-save="Dr. Elizabeth Blackwell" aria-label="save">♥</button></div>
-        <div class="doc-body"><small class="spec-tag">🧠 Neurology</small><h3>Dr. Elizabeth Blackwell</h3><p>⭐ 4.8 (2100) · 15 years</p><p class="fee">$65 <span>/session</span></p><div class="doc-btns"><button class="btn-primary tap" data-book-doctor="Dr. Elizabeth Blackwell">Book Now</button><button class="btn-ghost tap" data-open-profile="Dr. Elizabeth Blackwell">Profile</button><button class="btn-ghost tap" data-chat-doctor="Dr. Elizabeth Blackwell">💬</button></div></div>
-      </article>
-      <article class="doc-card tilt tap reveal" data-tilt data-spec-card="Cardiology" data-name="Dr. Luca Thompson">
-        <div class="doc-media"><img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=500&q=80&auto=format&fit=crop" alt="Dr Luca Thompson" loading="lazy" onerror="this.style.display='none'"/><span class="online">● Online</span><button class="heart tap" data-save="Dr. Luca Thompson" aria-label="save">♥</button></div>
-        <div class="doc-body"><small class="spec-tag">🫀 Cardiology</small><h3>Dr. Luca Thompson</h3><p>⭐ 4.9 (1502) · 12 years</p><p class="fee">$150 <span>/session</span></p><div class="doc-btns"><button class="btn-primary tap" data-book-doctor="Dr. Luca Thompson">Book Now</button><button class="btn-ghost tap" data-open-profile="Dr. Luca Thompson">Profile</button><button class="btn-ghost tap" data-chat-doctor="Dr. Luca Thompson">💬</button></div></div>
-      </article>
-      <article class="doc-card tilt tap reveal" data-tilt data-spec-card="Dermatology" data-name="Dr. Sofia Martinez">
-        <div class="doc-media"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=500&q=80&auto=format&fit=crop" alt="Dr Sofia Martinez" loading="lazy" onerror="this.style.display='none'"/><span class="online orange">● In 2 days</span><button class="heart tap saved" data-save="Dr. Sofia Martinez" aria-label="save">♥</button></div>
-        <div class="doc-body"><small class="spec-tag">🧴 Dermatology</small><h3>Dr. Sofia Martinez</h3><p>⭐ 4.7 (860) · 10 years</p><p class="fee">$180 <span>/session</span></p><div class="doc-btns"><button class="btn-primary tap" data-book-doctor="Dr. Sofia Martinez">Book Now</button><button class="btn-ghost tap" data-open-profile="Dr. Sofia Martinez">Profile</button><button class="btn-ghost tap" data-chat-doctor="Dr. Sofia Martinez">💬</button></div></div>
-      </article>
-      <article class="doc-card tilt tap reveal" data-tilt data-spec-card="Paediatrics" data-name="Dr. Michael Chen">
-        <div class="doc-media"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=500&q=80&auto=format&fit=crop" alt="Dr Michael Chen" loading="lazy" onerror="this.style.display='none'"/><span class="online">● Online</span><button class="heart tap" data-save="Dr. Michael Chen" aria-label="save">♥</button></div>
-        <div class="doc-body"><small class="spec-tag">📍 Paediatrics</small><h3>Dr. Michael Chen</h3><p>⭐ 4.9 (1104) · 12 years</p><p class="fee">$120 <span>/session</span></p><div class="doc-btns"><button class="btn-primary tap" data-book-doctor="Dr. Michael Chen">Book Now</button><button class="btn-ghost tap" data-open-profile="Dr. Michael Chen">Profile</button><button class="btn-ghost tap" data-chat-doctor="Dr. Michael Chen">💬</button></div></div>
-      </article>
-      <article class="doc-card tilt tap reveal" data-tilt data-spec-card="Oncology" data-name="Dr. Amara Osei">
-        <div class="doc-media"><img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=500&q=80&auto=format&fit=crop" alt="Dr Amara Osei" loading="lazy" onerror="this.style.display='none'"/><span class="online">● Online</span><button class="heart tap" data-save="Dr. Amara Osei" aria-label="save">♥</button></div>
-        <div class="doc-body"><small class="spec-tag">🔬 Oncology</small><h3>Dr. Amara Osei</h3><p>⭐ 4.9 (730) · 14 years</p><p class="fee">$190 <span>/session</span></p><div class="doc-btns"><button class="btn-primary tap" data-book-doctor="Dr. Amara Osei">Book Now</button><button class="btn-ghost tap" data-open-profile="Dr. Amara Osei">Profile</button><button class="btn-ghost tap" data-chat-doctor="Dr. Amara Osei">💬</button></div></div>
-      </article>
-      <article class="doc-card tilt tap reveal" data-tilt data-spec-card="Urology" data-name="Dr. James Park">
-        <div class="doc-media"><img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Dr James Park" loading="lazy" onerror="this.style.display='none'"/><span class="online">● Online</span><button class="heart tap" data-save="Dr. James Park" aria-label="save">♥</button></div>
-        <div class="doc-body"><small class="spec-tag">🩺 Urology</small><h3>Dr. James Park</h3><p>⭐ 4.6 (540) · 9 years</p><p class="fee">$110 <span>/session</span></p><div class="doc-btns"><button class="btn-primary tap" data-book-doctor="Dr. James Park">Book Now</button><button class="btn-ghost tap" data-open-profile="Dr. James Park">Profile</button><button class="btn-ghost tap" data-chat-doctor="Dr. James Park">💬</button></div></div>
-      </article>
-      <article class="doc-card tilt tap reveal" data-tilt data-spec-card="Radiology" data-name="Dr. Sarah Johnson">
-        <div class="doc-media"><img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Dr Sarah Johnson" loading="lazy" onerror="this.style.display='none'"/><span class="online orange">● Tomorrow</span><button class="heart tap" data-save="Dr. Sarah Johnson" aria-label="save">♥</button></div>
-        <div class="doc-body"><small class="spec-tag">🦴 Radiology</small><h3>Dr. Sarah Johnson</h3><p>⭐ 4.8 (940) · 15 years</p><p class="fee">$150 <span>/session</span></p><div class="doc-btns"><button class="btn-primary tap" data-book-doctor="Dr. Sarah Johnson">Book Now</button><button class="btn-ghost tap" data-open-profile="Dr. Sarah Johnson">Profile</button><button class="btn-ghost tap" data-chat-doctor="Dr. Sarah Johnson">💬</button></div></div>
-      </article>
-    </div>
-    <p class="empty hidden" id="noDocs">No doctors match “<span id="noDocsQ"></span>” — try “Weber” or “Cardiology”. <button class="link tap" id="resetDocs">Reset</button></p>
-  </div>
-</section>
-
-<!-- ============ APPOINTMENTS ============ -->
-<section id="appointments" class="section">
-  <div class="container">
-    <div class="sec-head reveal"><div><p class="eyebrow">● Appointments saved to your guest account</p><h2>Appointments</h2></div><button class="btn-primary tap magnetic" data-book-doctor="Dr. Weber Micheal">+ New booking</button></div>
-    <div class="card glass reveal">
-      <div class="day-strip" id="dayStrip">
-        <button class="day tap" data-day="TUE 27"><span>TUE</span><b>27</b></button>
-        <button class="day tap" data-day="Wed 28"><span>Wed</span><b>28</b></button>
-        <button class="day tap" data-day="Thu 29"><span>Thu</span><b>29</b></button>
-        <button class="day tap active" data-day="Fri 30"><span>Fri</span><b>30</b></button>
-        <button class="day tap" data-day="Sat 1"><span>Sat</span><b>1</b></button>
-        <button class="day tap" data-day="Sun 2"><span>Sun</span><b>2</b></button>
-        <button class="day tap" data-day="Mon 3"><span>Mon</span><b>3</b></button>
-      </div>
-      <div id="apptList">
-        <p class="muted">Your saved appointments will appear here.</p>
-        <article class="appt tilt tap reveal" data-tilt-sm>
-          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&q=80&auto=format&fit=crop" alt="Weber" loading="lazy" onerror="this.style.display='none'"/>
-          <div class="appt-main"><h3>Dr. Weber Micheal</h3><p>⭐ 5.0 (1120) · Video via flex call</p><div class="tasks"><span>Pre-visit tasks</span><b>2/3 Done</b></div><div class="bar"><i style="width:66%"></i></div><small class="tag">🧠 Neurology Specialist · 6+ years</small></div>
-          <div class="appt-side"><button class="icon-btn tap" data-chat-doctor="Dr. Weber Micheal">💬</button><button class="icon-btn tap" data-video-doctor="Dr. Weber Micheal">📹</button><button class="btn-primary tap sm" data-book-doctor="Dr. Weber Micheal">Join</button></div>
-        </article>
-        <article class="appt tilt tap reveal" data-tilt-sm>
-          <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=300&q=80&auto=format&fit=crop" alt="Luca" loading="lazy" onerror="this.style.display='none'"/>
-          <div class="appt-main"><h3>Dr. Luca Thompson — Radiology</h3><p>⭐ 5.0 (1120) · Video via flex call</p><div class="tasks"><span>Pre-visit tasks</span><b>2/3 Done</b></div><div class="bar"><i style="width:66%"></i></div><small class="tag">🦴 Radiology Specialist · 6+ years</small></div>
-          <div class="appt-side"><button class="icon-btn tap" data-chat-doctor="Dr. Luca Thompson">💬</button><button class="icon-btn tap" data-video-doctor="Dr. Luca Thompson">📹</button><button class="btn-primary tap sm" data-book-doctor="Dr. Luca Thompson">Join</button></div>
-        </article>
-        <article class="appt tilt tap reveal" data-tilt-sm>
-          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=300&q=80&auto=format&fit=crop" alt="Sofia" loading="lazy" onerror="this.style.display='none'"/>
-          <div class="appt-main"><h3>Dr. Sofia Martinez — Dermatology</h3><p>⭐ 4.7 (860) · Clinic visit</p><div class="tasks"><span>Pre-visit tasks</span><b>3/3 Done</b></div><div class="bar"><i style="width:100%"></i></div><small class="tag">🧴 Dermatology Specialist · 10+ years</small></div>
-          <div class="appt-side"><button class="icon-btn tap" data-chat-doctor="Dr. Sofia Martinez">💬</button><button class="icon-btn tap" data-video-doctor="Dr. Sofia Martinez">📹</button><button class="btn-primary tap sm" data-book-doctor="Dr. Sofia Martinez">Join</button></div>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ SAVED ============ -->
-<section id="saved" class="section">
-  <div class="container">
-    <div class="sec-head reveal"><div><p class="eyebrow">● Saved doctors — tap ♥ to save / unsave</p><h2>Saved</h2><p class="muted"><span id="savedCount">3</span> saved · $150 Today, 2:00 PM slots ready</p></div></div>
-    <div class="saved-list" id="savedList">
-      <article class="saved-card tilt tap reveal" data-tilt data-name="Dr. Weber Micheal">
-        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&q=80&auto=format&fit=crop" alt="Weber" loading="lazy" onerror="this.style.display='none'"/>
-        <div><h3>Dr. Weber Micheal</h3><small class="spec-tag">Neurology</small><p>⭐ 5.0 (1120)</p><b class="price">$150</b> <small>Today, 2:00 PM</small></div>
-        <div class="col"><button class="icon-btn tap" data-chat-doctor="Dr. Weber Micheal">💬</button><button class="heart tap saved" data-save="Dr. Weber Micheal">♥</button></div>
-      </article>
-      <article class="saved-card tilt tap reveal" data-tilt data-name="Dr. Luca Thompson">
-        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=300&q=80&auto=format&fit=crop" alt="Luca" loading="lazy" onerror="this.style.display='none'"/>
-        <div><h3>Dr. Luca Thompson</h3><small class="spec-tag">Radiology</small><p>⭐ 5.0 (1120)</p><b class="price">$160</b> <small>Today, 2:00 PM</small></div>
-        <div class="col"><button class="icon-btn tap" data-chat-doctor="Dr. Luca Thompson">💬</button><button class="heart tap saved" data-save="Dr. Luca Thompson">♥</button></div>
-      </article>
-      <article class="saved-card tilt tap reveal" data-tilt data-name="Dr. Sofia Martinez">
-        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=300&q=80&auto=format&fit=crop" alt="Sofia" loading="lazy" onerror="this.style.display='none'"/>
-        <div><h3>Dr. Sofia Martinez</h3><small class="spec-tag">Neurology</small><p>⭐ 5.0 (1120)</p><b class="price">$150</b> <small>Today, 2:00 PM</small></div>
-        <div class="col"><button class="icon-btn tap" data-chat-doctor="Dr. Sofia Martinez">💬</button><button class="heart tap saved" data-save="Dr. Sofia Martinez">♥</button></div>
-      </article>
-    </div>
-    <p class="empty hidden" id="noSaved">Nothing saved yet — tap ♥ on any doctor to add them here.</p>
-  </div>
-</section>
-
-<!-- ============ CHAT + VIDEO ============ -->
-<section id="chat" class="section">
-  <div class="container">
-    <div class="sec-head reveal"><div><p class="eyebrow">● AI health assistant</p><h2>MediMate Assistant</h2></div><button class="btn-primary tap" data-video-doctor="Dr. Weber Micheal">📹 Book a video visit</button></div>
-    <div class="chat-shell tilt reveal" data-tilt>
-      <aside class="chat-list">
-        <div class="chat-person active"><div><b>AI health assistant</b><small>Automated responses · not a doctor</small></div></div>
-        <p class="muted">Do not share identifying or highly sensitive information. For urgent symptoms, contact local emergency services.</p>
-      </aside>
-      <div class="chat-main">
-        <div class="chat-head"><span>✦</span><div><b id="chatName">MediMate Assistant</b><small class="online">AI assistant · not a clinician</small></div></div>
-        <div class="chat-body" id="chatBody">
-          <div class="day-chip">AI assistant</div>
-          <div class="msg in">Hi, I’m MediMate’s AI health assistant. I can share general wellness information, but I’m not a doctor and can’t diagnose or treat medical conditions. Please don’t include personal identifiers.</div>
-        </div>
-        <div class="quick tap-row">
-          <button class="tap" data-quick="What are some general ways to improve sleep?">Sleep tips</button>
-          <button class="tap" data-quick="What are some general hydration tips?">Hydration tips</button>
-          <button class="tap" data-quick="How can I build a gentle daily walking routine?">Walking routine</button>
-        </div>
-        <form class="chat-input" id="chatForm"><input id="chatText" placeholder="Ask a general health question…" autocomplete="off"/><button class="tap" type="submit" aria-label="Send">➤</button></form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ DOCTOR PROFILE ============ -->
-<section id="doctor-profile" class="section">
-  <div class="container">
-    <div class="sec-head reveal"><div><p class="eyebrow">● Doctor profile — info / availability / education</p><h2>Doctor details</h2></div></div>
-    <div class="profile-grid">
-      <div class="card glass tilt reveal profile-card" data-tilt>
-        <div class="prof-top"><span class="back tap" data-goto="doctors">‹</span><span class="spacer"></span><button class="heart tap saved" data-save="Dr. Weber Micheal">♡</button></div>
-        <small class="spec-tag">Sample profile</small>
-        <h2 id="profName">Select a doctor profile</h2>
-        <p class="fee big">Sample pricing <span>unverified</span></p>
-        <img class="prof-img tap" id="profImg" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80&auto=format&fit=crop" alt="Doctor profile" loading="lazy" onerror="this.style.display='none'"/>
-        <div class="prof-stats">
-          <div class="tap"><span>👜</span><small>Experience</small><b>Not verified</b></div>
-          <div class="tap"><span>◎</span><small>Rating</small><b>Not verified</b></div>
-          <div class="tap"><span>👥</span><small>Reviews</small><b>Not available</b></div>
-        </div>
-        <div class="tabs tap-row">
-          <button class="tap active" data-tab="info">Info</button>
-          <button class="tap" data-tab="avail">Availability</button>
-          <button class="tap" data-tab="edu">Education</button>
-        </div>
-        <div class="tab-panels">
-          <p id="tab-info">Select a directory profile to view its sample information. MediMate has not verified provider identity, credentials, ratings, prices, or availability.</p>
-          <p id="tab-avail" class="hidden">Availability must be confirmed directly with the provider. A booking creates a request only.</p>
-          <p id="tab-edu" class="hidden">Education and credentials have not been independently verified.</p>
-        </div>
-        <div class="glance">
-          <div><small>Consultation Fee</small><b>Sample only</b></div>
-          <div><small>Follow-Up Fee</small><b>Not listed</b></div>
-          <div><small>Patients Attended</small><b>Not listed</b></div>
-          <div><small>Joined</small><b>Not listed</b></div>
-        </div>
-        <button class="btn-primary big tap magnetic full" data-book-doctor="Dr. Weber Micheal">Request appointment</button>
-      </div>
-      <div class="video-card tilt reveal" data-tilt><h3>Video visits are not available yet</h3><p>Choose “Video” when submitting an appointment request. A live call link will not be provided until a video-call service is integrated.</p><button class="btn-primary tap" data-book-doctor="Dr. Weber Micheal">Request a video appointment</button></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ REVIEWS ============ -->
-<section class="section tight" id="reviews">
-  <div class="container">
-    <div class="sec-head reveal"><div><p class="eyebrow">● Directory information</p><h2>About these profiles</h2><p class="muted">Sample listings are stored in the Railway database. MediMate does not verify identities, qualifications, prices, or ratings. Confirm details directly with a provider before requesting care.</p></div></div>
-  </div>
-</section>
-
-<!-- ============ FOOTER CTA ============ -->
-<section class="cta section">
-  <div class="container card glass tilt reveal cta-card" data-tilt>
-    <h2>Book Your Doctor Any Time Any where!</h2>
-    <p>Browse sample directory listings, submit appointment requests, and ask the AI assistant general wellness questions.</p>
-    <div class="cta-row"><button class="btn-primary big tap magnetic" data-book-doctor="Dr. Weber Micheal">Get Started — it's free</button><button class="btn-ghost big tap" data-goto="doctors">Browse doctors</button></div>
-  </div>
-  <footer class="rich-foot">
-    <div class="container foot-grid">
-      <div class="foot-col">
-        <div class="foot-brand"><span class="logo-mark">✚</span> MediMate</div>
-        <p>Sample directory, appointment request, and AI wellness-assistant features connected to the MediMate backend.</p>
-        <p>Sample profiles only · credentials unverified · no live video service</p>
-      </div>
-      <div class="foot-col"><b>Explore</b>
-        <a class="tap" data-goto="home">Home</a>
-        <a class="tap" data-goto="doctors">Find doctors</a>
-        <a class="tap" data-goto="appointments">Appointments</a>
-        <a class="tap" data-goto="saved">Saved doctors</a>
-        <a class="tap" data-goto="chat">Chat with us</a>
-      </div>
-      <div class="foot-col"><b>Specialties</b>
-        <a class="tap" data-goto="doctors">🧠 Neurology</a>
-        <a class="tap" data-goto="doctors">🫀 Cardiology</a>
-        <a class="tap" data-goto="doctors">🧴 Dermatology</a>
-        <a class="tap" data-goto="doctors">📍 Paediatrics</a>
-        <a class="tap" data-goto="doctors">🦴 Radiology</a>
-      </div>
-      <div class="foot-col"><b>Service status</b>
-        <p>Appointment submissions create requests, not confirmed bookings.</p>
-        <p>Live video calls, clinician chat, prescriptions, and patient reviews are not connected.</p>
-      </div>
-    </div>
-    <div class="container foot-bottom"><span>© 2026 MediMate</span><span><a class="tap" data-goto="home">Home</a> · <a class="tap" data-goto="doctors">Doctors</a> · <a class="tap" data-goto="chat">AI assistant</a></span></div>
-  </footer>
-</section>
+      <p class="auth-error" id="authError" role="alert" aria-live="polite"></p>
+      <button class="btn-primary big full" id="authSubmit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      <p class="auth-switch">
+        <span id="authSwitchText">New to MediMate?</span>
+        <button class="link" id="authModeToggle" type="button">Create an account</button>
+      </p>
+    </form>
+    <p class="auth-privacy"><span aria-hidden="true">◆</span> Your health information stays private.</p>
+  </section>
 </main>
-
-<!-- Mobile bottom bar -->
-<nav class="mobile-bar">
-  <button class="tap active" data-goto="home">🏠<span>Home</span></button>
-  <button class="tap" data-goto="appointments">📅<span>Visits</span></button>
-  <button class="tap fab" data-book-doctor="Dr. Weber Micheal">✚</button>
-  <button class="tap" data-goto="saved">💜<span>Saved</span></button>
-  <button class="tap" data-goto="chat">💬<span>Chat</span></button>
-</nav>
-
-<!-- Booking modal -->
-<div class="modal-backdrop" id="bookingModal" aria-hidden="true">
-  <div class="modal tilt" role="dialog" aria-modal="true">
-    <button class="modal-x tap" id="closeBooking">✕</button>
-    <small class="spec-tag">⚡ Book an appointment</small>
-    <h3 id="bookingTitle">Book Dr. Weber Micheal</h3>
-    <p class="muted" id="bookingSub">Sample profile · confirm availability with provider</p>
-    <div class="slot-grid" id="slotGrid">
-      <button class="tap active">Today 2:00 PM</button><button class="tap">Today 4:30 PM</button><button class="tap">Fri 1:00 PM</button><button class="tap">Sat 9:15 AM</button>
-    </div>
-    <div class="type-row"><button class="tap active" data-type="Video appointment request">📹 Video request</button><button class="tap" data-type="Clinic visit request">🏠 Clinic request</button></div>
-    <p class="tiny">This submits a request only; it does not confirm availability or create a live video call.</p>
-    <button class="btn-primary big tap full magnetic" id="confirmBooking">Confirm booking →</button>
-    <p class="tiny">Your appointment request will be saved to your MediMate guest account.</p>
-  </div>
-</div>
-
-<script src="app.js"></script>
+<script src="login.js"></script>
 </body>
 </html>

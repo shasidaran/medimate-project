@@ -11,7 +11,7 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     const { id } = await params;
     const body = await request.json();
 
-    const [updated] = await db.update(healthGoals).set(body).where(
+    const [updated] = await db.update(healthGoals).set({ ...body, userId }).where(
       and(eq(healthGoals.id, parseInt(id)), eq(healthGoals.userId, userId))
     ).returning();
 

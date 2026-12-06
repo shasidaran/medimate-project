@@ -312,15 +312,17 @@ export const api = {
 // ============================================================================
 
 // Auth endpoints
+export type UserRole = 'patient' | 'doctor' | 'admin';
+
 export const authApi = {
   login: (email: string, password: string) =>
-    api.post<{ token: string; user: { id: string; email: string; name: string } }>('/api/auth/login', { email, password }, { requiresAuth: false }),
+    api.post<{ token: string; user: { id: string; email: string; name: string; role: UserRole } }>('/api/auth/login', { email, password }, { requiresAuth: false }),
 
   register: (email: string, password: string, name: string) =>
-    api.post<{ token: string; user: { id: string; email: string; name: string } }>('/api/auth/register', { email, password, name }, { requiresAuth: false }),
+    api.post<{ token: string; user: { id: string; email: string; name: string; role: UserRole } }>('/api/auth/register', { email, password, name }, { requiresAuth: false }),
 
   guest: () =>
-    api.post<{ token: string; user: { id: string; email: string; name: string } }>('/api/auth/guest', {}, { requiresAuth: false }),
+    api.post<{ token: string; user: { id: string; email: string; name: string; role: UserRole } }>('/api/auth/guest', {}, { requiresAuth: false }),
 
   logout: () =>
     api.post<void>('/api/auth/logout'),
@@ -329,7 +331,7 @@ export const authApi = {
 // Profile endpoints
 export const profileApi = {
   get: () =>
-    api.get<{ id: string; email: string; name: string; avatar?: string; gender?: string; age?: number; height?: { feet: number; inches: number }; weight?: number; bloodGroup?: string; medicalConditions?: string[]; isGuest?: boolean; onboardingCompleted: boolean }>('/api/profile'),
+    api.get<{ id: string; email: string; name: string; role: UserRole; avatar?: string; gender?: string; age?: number; height?: { feet: number; inches: number }; weight?: number; bloodGroup?: string; medicalConditions?: string[]; isGuest?: boolean; onboardingCompleted: boolean }>('/api/profile'),
 
   update: (data: { name?: string; avatar?: string }) =>
     api.put<{ id: string; email: string; name: string; avatar?: string }>('/api/profile', data),
@@ -394,6 +396,8 @@ export const curaApi = {
     api.get<Array<{
       id: string;
       doctorName: string;
+      patientName?: string | null;
+      doctorId?: number | null;
       doctorAvatar?: string;
       specialty: string;
       date: string;
@@ -413,8 +417,11 @@ export const curaApi = {
   }) =>
     api.post<{ id: string; status: string }>('/api/cura/appointments', data),
 
-  updateAppointment: (id: string, data: { date?: string; time?: string; notes?: string }) =>
-    api.put<{ id: string }>(`/api/cura/appointments/${id}`, data),
+  updateAppointment: (
+    id: string,
+    data: { date?: string; time?: string; notes?: string; status?: 'accepted' | 'rejected' },
+  ) =>
+    api.put<{ id: string; status: string }>(`/api/cura/appointments/${id}`, data),
 
   cancelAppointment: (id: string) =>
     api.delete<void>(`/api/cura/appointments/${id}`),

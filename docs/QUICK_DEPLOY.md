@@ -6,9 +6,13 @@ against its public URL.
 The static website is also deployed at
 https://medimate-website-production.up.railway.app. Its doctor directory,
 appointment requests, and AI assistant use the Railway backend configured in
-`website/app.js`. The current doctor records are sample data, not verified
-clinicians. Live video calling is not configured; video selections create
-appointment requests only.
+`website/app.js`. The website root is the sign-in page; successful patient
+authentication opens the separate `app.html` main page. A saved token alone
+does not grant access to the app page; sign-in must happen in the current
+browser tab. The current doctor records are sample data, not verified
+clinicians. Signed-in patients can open **My profile** to update their name,
+phone, and optional health and emergency-contact details. Live video calling is
+not configured; video selections create appointment requests only.
 
 ## Prerequisites
 

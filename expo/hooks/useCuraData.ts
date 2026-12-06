@@ -8,13 +8,14 @@ import { curaApi } from '@/lib/api';
 export interface Appointment {
   id: string;
   doctorName: string;
+  patientName?: string | null;
   doctorAvatar?: string;
   specialty: string;
   date: string;
   time: string;
   location: string;
   type: string;
-  status: 'upcoming' | 'completed' | 'cancelled';
+  status: 'pending' | 'accepted' | 'rejected' | 'upcoming' | 'completed' | 'cancelled';
   notes?: string;
 }
 
@@ -105,8 +106,15 @@ export function useAppointments() {
   );
 
   const updateAppointment = useMutation(
-    async (params: { id: string; date?: string; time?: string; notes?: string }) => {
-      const result = await curaApi.updateAppointment(params.id, params);
+    async (params: {
+      id: string;
+      date?: string;
+      time?: string;
+      notes?: string;
+      status?: 'accepted' | 'rejected';
+    }) => {
+      const { id, ...changes } = params;
+      const result = await curaApi.updateAppointment(id, changes);
       refetch();
       return result;
     }
@@ -119,8 +127,12 @@ export function useAppointments() {
     }
   );
 
-  const upcomingAppointments = data?.filter(apt => apt.status === 'upcoming') || [];
-  const pastAppointments = data?.filter(apt => apt.status === 'completed') || [];
+  const upcomingAppointments = data?.filter(apt =>
+    apt.status === 'pending' || apt.status === 'accepted' || apt.status === 'upcoming'
+  ) || [];
+  const pastAppointments = data?.filter(apt =>
+    apt.status === 'completed' || apt.status === 'rejected' || apt.status === 'cancelled'
+  ) || [];
 
   return {
     appointments: data || [],

@@ -17,7 +17,7 @@ export async function POST(request: NextRequest) {
     const userId = request.headers.get('x-user-id');
     if (!userId) return NextResponse.json({ message: 'Unauthorized' }, { status: 401 });
     const body = await request.json();
-    const [created] = await db.insert(medications).values({ userId, ...body }).returning();
+    const [created] = await db.insert(medications).values({ ...body, userId }).returning();
     return NextResponse.json({ data: created }, { status: 201 });
   } catch { return NextResponse.json({ message: 'Failed' }, { status: 500 }); }
 }

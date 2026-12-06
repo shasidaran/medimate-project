@@ -1,12 +1,13 @@
 export interface Appointment {
   id: string;
   doctorName: string;
+  patientName?: string | null;
   specialty: string;
   date: Date | string;
   time: string;
   doctorAvatar?: string;
   type: 'consultation' | 'follow-up' | 'checkup' | 'emergency' | string;
-  status: 'upcoming' | 'completed' | 'cancelled';
+  status: 'pending' | 'accepted' | 'rejected' | 'upcoming' | 'completed' | 'cancelled';
   location: string;
   notes?: string;
 }

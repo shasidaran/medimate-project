@@ -71,8 +71,8 @@ export default function AuthScreen() {
     
     if (!password.trim()) {
       newErrors.password = 'Password is required';
-    } else if (password.length < 6) {
-      newErrors.password = 'Password must be at least 6 characters';
+    } else if (password.length < (isLogin ? 6 : 8)) {
+      newErrors.password = `Password must be at least ${isLogin ? 6 : 8} characters`;
     }
     
     if (!isLogin && !name.trim()) {

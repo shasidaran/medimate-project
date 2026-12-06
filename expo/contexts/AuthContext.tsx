@@ -1,6 +1,6 @@
 import createContextHook from '@nkzw/create-context-hook';
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { setToken, removeToken, authApi, profileApi, ApiError } from '@/lib/api';
+import { setToken, removeToken, authApi, profileApi, ApiError, type UserRole } from '@/lib/api';
 
 export interface UserProfile {
   id: string;
@@ -14,6 +14,7 @@ export interface UserProfile {
   bloodGroup: 'A+' | 'A-' | 'B+' | 'B-' | 'AB+' | 'AB-' | 'O+' | 'O-';
   medicalConditions: string[];
   isGuest: boolean;
+  role: UserRole;
   onboardingCompleted: boolean;
 }
 
@@ -26,7 +27,7 @@ export interface AuthState {
   loginAsGuest: () => Promise<void>;
   logout: () => Promise<void>;
   updateProfile: (profile: Partial<UserProfile>) => Promise<void>;
-  completeOnboarding: (profile: Omit<UserProfile, 'id' | 'email' | 'isGuest' | 'onboardingCompleted'>) => Promise<void>;
+  completeOnboarding: (profile: Omit<UserProfile, 'id' | 'email' | 'isGuest' | 'role' | 'onboardingCompleted'>) => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
 
@@ -49,6 +50,7 @@ export const [AuthProvider, useAuth] = createContextHook((): AuthState => {
           bloodGroup: (profile.bloodGroup as UserProfile['bloodGroup']) || 'A+',
           medicalConditions: profile.medicalConditions || [],
           isGuest: profile.isGuest || false,
+          role: profile.role,
           onboardingCompleted: !!(profile.name && profile.age && profile.age > 0),
         });
       }
@@ -82,6 +84,7 @@ export const [AuthProvider, useAuth] = createContextHook((): AuthState => {
         bloodGroup: 'A+',
         medicalConditions: [],
         isGuest: false,
+        role: response.user.role,
         onboardingCompleted: false,
       });
     } finally {
@@ -105,6 +108,7 @@ export const [AuthProvider, useAuth] = createContextHook((): AuthState => {
         bloodGroup: 'A+',
         medicalConditions: [],
         isGuest: false,
+        role: response.user.role,
         onboardingCompleted: false,
       });
     } finally {
@@ -128,6 +132,7 @@ export const [AuthProvider, useAuth] = createContextHook((): AuthState => {
         bloodGroup: 'A+',
         medicalConditions: [],
         isGuest: true,
+        role: response.user.role,
         onboardingCompleted: true, // Guest doesn't need onboarding
       });
     } finally {
@@ -160,7 +165,7 @@ export const [AuthProvider, useAuth] = createContextHook((): AuthState => {
     }
   }, [user]);
 
-  const completeOnboarding = useCallback(async (profile: Omit<UserProfile, 'id' | 'email' | 'isGuest' | 'onboardingCompleted'>) => {
+  const completeOnboarding = useCallback(async (profile: Omit<UserProfile, 'id' | 'email' | 'isGuest' | 'role' | 'onboardingCompleted'>) => {
     if (!user) return;
     try {
       await profileApi.completeOnboarding({

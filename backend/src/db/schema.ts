@@ -10,8 +10,11 @@ import {
   decimal,
   serial,
   primaryKey,
+  uniqueIndex,
 } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
+
+export type UserRole = 'patient' | 'doctor' | 'admin';
 
 export const users = pgTable('users', {
   id: uuid('id').defaultRandom().primaryKey(),
@@ -19,6 +22,7 @@ export const users = pgTable('users', {
   passwordHash: varchar('password_hash', { length: 255 }).notNull(),
   name: text('name'),
   isGuest: boolean('is_guest').default(false),
+  role: varchar('role', { length: 20 }).$type<UserRole>().notNull().default('patient'),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow(),
 });
@@ -68,12 +72,13 @@ export const healthGoals = pgTable('health_goals', {
 export const appointments = pgTable('appointments', {
   id: serial('id').primaryKey(),
   userId: uuid('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+  doctorId: integer('doctor_id').references(() => doctors.id, { onDelete: 'set null' }),
   doctorName: varchar('doctor_name', { length: 255 }).notNull(),
   specialty: varchar('specialty', { length: 100 }),
   date: text('date').notNull(),
   time: varchar('time', { length: 20 }),
   type: varchar('type', { length: 50 }),
-  status: varchar('status', { length: 20 }).default('upcoming'),
+  status: varchar('status', { length: 20 }).notNull().default('pending'),
   location: varchar('location', { length: 255 }),
   notes: text('notes'),
   createdAt: timestamp('created_at').defaultNow(),
@@ -111,6 +116,7 @@ export const testReports = pgTable('test_reports', {
 
 export const doctors = pgTable('doctors', {
   id: serial('id').primaryKey(),
+  userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
   name: varchar('name', { length: 255 }).notNull(),
   specialty: varchar('specialty', { length: 100 }),
   rating: decimal('rating', { precision: 2, scale: 1 }),
@@ -119,7 +125,9 @@ export const doctors = pgTable('doctors', {
   availability: varchar('availability', { length: 255 }),
   consultationFee: integer('consultation_fee'),
   languages: jsonb('languages').$type<string[]>(),
-});
+}, (table) => ({
+  userIdUnique: uniqueIndex('doctors_user_id_unique').on(table.userId),
+}));
 
 export const treatmentPlans = pgTable('treatment_plans', {
   id: serial('id').primaryKey(),

@@ -32,10 +32,17 @@ POST /api/auth/register
 ```json
 {
   "email": "user@example.com",
-  "password": "securepassword123",
+  "password": "Securepassword123!",
   "name": "John Doe"
 }
 ```
+
+Email addresses are trimmed, validated, and stored in lowercase. Registration
+requires a password of at least 8 characters with at least one uppercase
+letter, one number, and one special symbol; passwords are limited to 72 UTF-8
+bytes because the backend uses bcrypt.
+New accounts always receive the `patient` role. Any `role` value included in a
+registration request is ignored.
 
 **Response:**
 ```json
@@ -93,6 +100,74 @@ POST /api/auth/guest
   }
 }
 ```
+
+## User Roles and Authorization
+
+The backend supports `patient`, `doctor`, and `admin` roles. Roles are stored on
+the user record and resolved from the database for authenticated API requests,
+so changing a user's role takes effect immediately, including for existing
+tokens.
+
+- New registrations and guest accounts are patients; clients cannot grant
+  themselves doctor or admin access.
+- Only admins can call `PUT /api/admin/users/{id}/role` to change a user's role.
+  The JSON body is `{ "role": "doctor" }` (or `patient` or `admin`). Admins
+  should verify a doctor's credentials before assigning the doctor role.
+- Appointment endpoints are limited to patients and admins. Patient records
+  remain scoped to the authenticated user's ID.
+- Admin routes require an admin role.
+
+To establish the first administrator, register the intended account, apply the
+database schema update, then run this statement using the database's trusted
+SQL console:
+
+```sql
+UPDATE users SET role = 'admin' WHERE email = lower('admin@example.com');
+```
+
+Replace the example address with the registered account's email. Do not expose
+database credentials or run this query from a client application.
+
+Apply the schema change before deploying the updated backend:
+
+```sh
+cd backend
+npm run db:push
+```
+
+### Link a verified doctor account (admin only)
+
+After confirming a doctor's credentials, an admin can link the doctor's
+registered account to an existing doctor listing. Linking also changes the
+account role to `doctor`.
+
+```http
+PUT /api/admin/doctors/{doctorId}/account
+Authorization: Bearer <admin-token>
+Content-Type: application/json
+
+{ "email": "doctor@example.com" }
+```
+
+Apply the schema changes before using doctor bookings:
+
+```sh
+cd backend
+npm run db:push
+```
+
+Patients can only book from a doctor listing. New appointments start as
+`pending`; they include a server-verified doctor ID and cannot set their own
+patient ID, doctor name, or status. A doctor sees only appointments assigned
+to the listing linked to that doctor's account. From the appointment screen,
+the doctor can accept or reject a pending booking. Patients can cancel pending
+or accepted appointments; only pending bookings can be edited. A doctor
+account can only be linked to one listing, and a listing can only be linked to
+one account.
+
+Appointment statuses are `pending`, `accepted`, `rejected`, `cancelled`, and
+`completed`. Doctors cannot change an appointment after it has already been
+accepted, rejected, or cancelled.
 
 ---
 
@@ -252,21 +327,25 @@ GET /api/cura/appointments
 
 **Response:**
 ```json
-[
-  {
-    "id": "apt_123",
-    "doctorName": "Dr. Sarah Johnson",
-    "doctorAvatar": "https://...",
-    "specialty": "Cardiology",
-    "date": "2024-02-15",
-    "time": "10:00 AM",
-    "location": "City Medical Center",
-    "type": "checkup",
-    "status": "upcoming",
-    "notes": "Annual checkup"
-  }
-]
+{
+  "data": [
+    {
+      "id": 123,
+      "doctorName": "Dr. Sarah Johnson",
+      "specialty": "Cardiology",
+      "date": "2024-02-15",
+      "time": "10:00 AM",
+      "location": "City Medical Center",
+      "type": "checkup",
+      "status": "pending",
+      "notes": "Annual checkup"
+    }
+  ]
+}
 ```
+
+Patients receive only their appointments. Doctors receive only appointments
+assigned to their linked doctor listing, including the patient's name.
 
 ### Create Appointment
 
@@ -277,13 +356,28 @@ POST /api/cura/appointments
 **Request Body:**
 ```json
 {
-  "doctorId": "doc_123",
+  "doctorId": 1,
   "date": "2024-02-20",
   "time": "2:00 PM",
   "type": "consultation",
   "notes": "Follow-up appointment"
 }
 ```
+
+The `doctorId` is the integer ID returned from `GET /api/cura/doctors`. Newly
+created appointments start with `pending` status.
+
+### Accept or reject an appointment (assigned doctor only)
+
+```http
+PUT /api/cura/appointments/{appointmentId}
+Content-Type: application/json
+
+{ "status": "accepted" }
+```
+
+Use `"rejected"` to decline. The assigned doctor can only respond while the
+appointment is pending.
 
 ### Cancel Appointment
 

@@ -28,6 +28,7 @@ interface AppointmentCardProps {
   onEdit?: (appointment: Appointment) => void;
   onCancel?: (appointmentId: string) => void;
   onJoinCall?: (appointmentId: string) => void;
+  onRespond?: (appointmentId: string, status: 'accepted' | 'rejected') => void;
 }
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity);
@@ -37,6 +38,7 @@ export default function AppointmentCard({
   onEdit,
   onCancel,
   onJoinCall,
+  onRespond,
 }: AppointmentCardProps) {
   const [isPressed, setIsPressed] = useState(false);
   const scale = useSharedValue(1);
@@ -58,11 +60,26 @@ export default function AppointmentCard({
   const getStatusConfig = (status: string) => {
     switch (status) {
       case 'upcoming':
+      case 'accepted':
         return {
           color: COLORS.success,
           bgColor: COLORS.successMuted,
           icon: CheckCircle,
-          label: 'Upcoming',
+          label: status === 'accepted' ? 'Accepted' : 'Upcoming',
+        };
+      case 'pending':
+        return {
+          color: COLORS.textMuted,
+          bgColor: COLORS.surfaceMuted,
+          icon: AlertCircle,
+          label: 'Pending',
+        };
+      case 'rejected':
+        return {
+          color: COLORS.error,
+          bgColor: COLORS.errorMuted,
+          icon: X,
+          label: 'Rejected',
         };
       case 'completed':
         return {
@@ -124,6 +141,10 @@ export default function AppointmentCard({
   const statusConfig = getStatusConfig(appointment.status);
   const typeConfig = getTypeConfig(appointment.type);
   const StatusIcon = statusConfig.icon;
+  const isDoctorAppointment = appointment.patientName !== undefined;
+  const contactName = isDoctorAppointment
+    ? appointment.patientName || 'Patient'
+    : appointment.doctorName;
 
   const handleAction = (action: () => void, haptic: 'light' | 'medium' | 'heavy' = 'light') => {
     const hapticStyle = {
@@ -152,13 +173,13 @@ export default function AppointmentCard({
             <Text style={styles.typeLabel}>{typeConfig.label}</Text>
             <Badge
               label={statusConfig.label}
-              variant={appointment.status === 'upcoming' ? 'success' : appointment.status === 'completed' ? 'primary' : 'error'}
+              variant={appointment.status === 'upcoming' || appointment.status === 'accepted' ? 'success' : appointment.status === 'completed' ? 'primary' : appointment.status === 'pending' ? 'primary' : 'error'}
               size="sm"
             />
           </View>
         </View>
 
-        {appointment.status === 'upcoming' && (
+        {(appointment.status === 'pending' || appointment.status === 'upcoming' || appointment.status === 'accepted') && onCancel && (
           <TouchableOpacity
             style={styles.moreButton}
             onPress={() => handleAction(() => onCancel?.(appointment.id), 'medium')}
@@ -172,12 +193,14 @@ export default function AppointmentCard({
       <View style={styles.doctorSection}>
         <Avatar
           source={appointment.doctorAvatar}
-          name={appointment.doctorName}
+          name={contactName}
           size="md"
         />
         <View style={styles.doctorInfo}>
-          <Text style={styles.doctorName}>{appointment.doctorName}</Text>
-          <Text style={styles.specialty}>{appointment.specialty}</Text>
+          <Text style={styles.doctorName}>{contactName}</Text>
+          <Text style={styles.specialty}>
+            {isDoctorAppointment ? 'Patient' : appointment.specialty}
+          </Text>
         </View>
       </View>
 
@@ -219,6 +242,25 @@ export default function AppointmentCard({
         <View style={styles.notesSection}>
           <Text style={styles.notesLabel}>Notes</Text>
           <Text style={styles.notesText}>{appointment.notes}</Text>
+        </View>
+      )}
+
+      {appointment.status === 'pending' && onRespond && (
+        <View style={styles.responseActions}>
+          <TouchableOpacity
+            style={styles.rejectButton}
+            onPress={() => handleAction(() => onRespond(appointment.id, 'rejected'), 'medium')}
+            activeOpacity={0.85}
+          >
+            <Text style={styles.rejectButtonText}>Reject</Text>
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.acceptButton}
+            onPress={() => handleAction(() => onRespond(appointment.id, 'accepted'), 'medium')}
+            activeOpacity={0.85}
+          >
+            <Text style={styles.acceptButtonText}>Accept</Text>
+          </TouchableOpacity>
         </View>
       )}
 
@@ -405,5 +447,36 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderWidth: 1,
     borderColor: COLORS.primary,
+  },
+  responseActions: {
+    flexDirection: 'row',
+    gap: SPACING[3],
+    marginTop: SPACING[4],
+  },
+  acceptButton: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: SPACING[3],
+    borderRadius: RADIUS.md,
+    backgroundColor: COLORS.primary,
+  },
+  acceptButtonText: {
+    color: COLORS.textInverse,
+    fontSize: FONT_SIZES.sm,
+    fontWeight: FONT_WEIGHTS.semibold,
+  },
+  rejectButton: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: SPACING[3],
+    borderRadius: RADIUS.md,
+    backgroundColor: COLORS.errorMuted,
+  },
+  rejectButtonText: {
+    color: COLORS.error,
+    fontSize: FONT_SIZES.sm,
+    fontWeight: FONT_WEIGHTS.semibold,
   },
 });

@@ -35,6 +35,7 @@ export async function POST(request: NextRequest) {
         email: newUser.email,
         name: newUser.name,
         isGuest: true,
+        role: newUser.role,
         onboardingCompleted: true,
       },
     }, { status: 201 });

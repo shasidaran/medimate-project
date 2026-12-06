@@ -2,7 +2,8 @@
 const $ = (s, c=document) => c.querySelector(s);
 const $$ = (s, c=document) => [...c.querySelectorAll(s)];
 const API_BASE_URL = 'https://medimate-backend-production-c70f6986.up.railway.app';
-const GUEST_TOKEN_KEY = 'medimate_guest_token';
+const AUTH_TOKEN_KEY = 'medimate_auth_token';
+const AUTH_SESSION_KEY = 'medimate_authenticated_tab';
 
 const DOCTORS = Object.create(null);
 const DOCTOR_IMAGES = {
@@ -297,44 +298,150 @@ $('#closeBooking')?.addEventListener('click', closeBooking);
 bModal?.addEventListener('click', e=>{ if(e.target===bModal) closeBooking(); });
 $$('#slotGrid button').forEach(s=>s.addEventListener('click', ()=>{ $$('#slotGrid button').forEach(x=>x.classList.remove('active')); s.classList.add('active'); bookingSlot=s.textContent.trim(); }));
 $$('.type-row button').forEach(t=>t.addEventListener('click', ()=>{ $$('.type-row button').forEach(x=>x.classList.remove('active')); t.classList.add('active'); bookingType=t.dataset.type; }));
-let guestTokenRequest;
-async function getGuestToken(){
-  const savedToken = sessionStorage.getItem(GUEST_TOKEN_KEY);
-  if(savedToken) return savedToken;
+async function getProfile(token){
+  const response = await fetch(`${API_BASE_URL}/api/profile`, {
+    headers:{'Authorization':`Bearer ${token}`},
+  });
+  const result = await response.json();
+  if(!response.ok) throw Object.assign(new Error(result.message || 'Could not verify your account'), {status:response.status});
+  return result;
+}
 
-  if(!guestTokenRequest){
-    guestTokenRequest = (async ()=>{
-      const response = await fetch(`${API_BASE_URL}/api/auth/guest`, {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:'{}',
-      });
-      const result = await response.json();
-      if(!response.ok || !result.token) {
-        throw new Error(result.message || 'Could not start a guest session');
-      }
-      sessionStorage.setItem(GUEST_TOKEN_KEY, result.token);
-      return result.token;
-    })();
+function populatePatientProfile(profile){
+  $('#profileName').value = profile.name || '';
+  $('#profileEmail').value = profile.email || '';
+  $('#profilePhone').value = profile.phone || '';
+  $('#profileGender').value = profile.gender || '';
+  $('#profileAge').value = profile.age ?? '';
+  $('#profileHeightFeet').value = profile.heightFeet ?? '';
+  $('#profileHeightInches').value = profile.heightInches ?? '';
+  $('#profileWeight').value = profile.weight ?? '';
+  $('#profileBloodGroup').value = profile.bloodGroup || '';
+  $('#profileConditions').value = Array.isArray(profile.medicalConditions)
+    ? profile.medicalConditions.join(', ')
+    : '';
+  const emergencyContact = profile.emergencyContact || {};
+  $('#profileEmergencyName').value = emergencyContact.name || '';
+  $('#profileEmergencyRelationship').value = emergencyContact.relationship || '';
+  $('#profileEmergencyPhone').value = emergencyContact.phone || '';
+}
+
+$('#patientProfileForm')?.addEventListener('input', ()=>{
+  $('#profileSaveMessage').textContent = '';
+  $('#profileSaveMessage').classList.remove('is-error', 'is-success');
+});
+
+$('#patientProfileForm')?.addEventListener('submit', async event=>{
+  event.preventDefault();
+  const form = event.currentTarget;
+  if(!(form instanceof HTMLFormElement) || !form.reportValidity()) return;
+
+  const button = $('#profileSaveButton');
+  const message = $('#profileSaveMessage');
+  const originalText = button.textContent;
+  const emergencyName = $('#profileEmergencyName').value.trim();
+  const emergencyRelationship = $('#profileEmergencyRelationship').value.trim();
+  const emergencyPhone = $('#profileEmergencyPhone').value.trim();
+  const hasEmergencyContact = Boolean(emergencyName || emergencyRelationship || emergencyPhone);
+  const name = $('#profileName').value.trim();
+  if(!name){
+    message.textContent = 'Please enter your name.';
+    message.classList.add('is-error');
+    $('#profileName').focus();
+    return;
+  }
+  const update = {
+    name,
+    phone: $('#profilePhone').value.trim() || null,
+    gender: $('#profileGender').value || null,
+    age: $('#profileAge').value ? Number($('#profileAge').value) : null,
+    heightFeet: $('#profileHeightFeet').value ? Number($('#profileHeightFeet').value) : null,
+    heightInches: $('#profileHeightInches').value ? Number($('#profileHeightInches').value) : null,
+    weight: $('#profileWeight').value || null,
+    bloodGroup: $('#profileBloodGroup').value || null,
+    medicalConditions: $('#profileConditions').value
+      .split(/[,\n]/)
+      .map(condition=>condition.trim())
+      .filter(Boolean),
+    emergencyContact: hasEmergencyContact
+      ? {name:emergencyName, relationship:emergencyRelationship, phone:emergencyPhone}
+      : null,
+  };
+
+  button.disabled = true;
+  button.textContent = 'Saving…';
+  message.textContent = '';
+  message.classList.remove('is-error', 'is-success');
+  try{
+    const response = await fetchWithAuth('/api/profile', {
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(update),
+    });
+    const result = await response.json();
+    if(!response.ok) throw new Error(result.message || 'Could not save your profile.');
+    $('#accountName').textContent = update.name || $('#profileEmail').value;
+    message.textContent = 'Your profile has been saved.';
+    message.classList.add('is-success');
+  }catch(error){
+    console.error('Profile save failed:', error);
+    message.textContent = error instanceof Error ? error.message : 'Could not save your profile. Please try again.';
+    message.classList.add('is-error');
+  }finally{
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+});
+
+$('#signOutBtn')?.addEventListener('click', ()=>{
+  localStorage.removeItem(AUTH_TOKEN_KEY);
+  sessionStorage.removeItem(AUTH_SESSION_KEY);
+  window.location.replace('/');
+});
+
+async function initializeAuth(){
+  const token = localStorage.getItem(AUTH_TOKEN_KEY);
+  if(!token || sessionStorage.getItem(AUTH_SESSION_KEY) !== 'true'){
+    window.location.replace('/index.html?login=required');
+    return;
   }
   try{
-    return await guestTokenRequest;
-  }finally{
-    guestTokenRequest = null;
+    const user = await getProfile(token);
+    if(user.role !== 'patient'){
+      localStorage.removeItem(AUTH_TOKEN_KEY);
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      window.location.replace('/index.html?message=forbidden');
+      return;
+    }
+    populatePatientProfile(user);
+    $('#accountName').textContent = user.name || user.email;
+    $('#signOutBtn').hidden = false;
+    document.body.classList.remove('auth-required');
+    loadDoctors();
+    loadAppointments();
+  }catch(error){
+    if(error.status === 401 || error.status === 404){
+      localStorage.removeItem(AUTH_TOKEN_KEY);
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      window.location.replace('/index.html?message=expired');
+      return;
+    }
+    console.error('Account verification failed:', error);
+    window.location.replace('/index.html?message=unavailable');
   }
 }
 
-async function fetchWithGuestAuth(path, options = {}){
-  let token = await getGuestToken();
-  const send = () => fetch(`${API_BASE_URL}${path}`, {
+async function fetchWithAuth(path, options = {}){
+  const token = localStorage.getItem(AUTH_TOKEN_KEY);
+  if(!token) throw new Error('Please sign in to continue.');
+  const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
     headers:{...options.headers, 'Authorization':`Bearer ${token}`},
   });
-  let response = await send();
   if(response.status === 401){
-    sessionStorage.removeItem(GUEST_TOKEN_KEY);
-    token = await getGuestToken();
-    response = await send();
+    localStorage.removeItem(AUTH_TOKEN_KEY);
+    sessionStorage.removeItem(AUTH_SESSION_KEY);
+    window.location.replace('/index.html?message=expired');
   }
   return response;
 }
@@ -342,7 +449,7 @@ async function fetchWithGuestAuth(path, options = {}){
 async function loadAppointments(){
   const appointmentList = $('#apptList');
   try{
-    const response = await fetchWithGuestAuth('/api/cura/appointments');
+    const response = await fetchWithAuth('/api/cura/appointments');
     const result = await response.json();
     if(!response.ok) throw new Error(result.message || 'Could not load appointments');
     if(!result.data.length){
@@ -384,18 +491,16 @@ $('#confirmBooking')?.addEventListener('click', async ()=>{
 
   try{
     const doctor = DOCTORS[bookingDoctor] || {spec:'General'};
-    const response = await fetchWithGuestAuth('/api/cura/appointments', {
+    const response = await fetchWithAuth('/api/cura/appointments', {
       method:'POST',
       headers:{
         'Content-Type':'application/json',
       },
       body:JSON.stringify({
-        doctorName:bookingDoctor,
-        specialty:doctor.spec,
+        doctorId:doctor.id,
         date:bookingDate(bookingSlot),
         time:bookingSlot,
         type:bookingType,
-        status:'upcoming',
       }),
     });
     const result = await response.json();
@@ -435,7 +540,7 @@ async function sendChatMessage(text){
   pushChat('out', text);
   chatMessages.push({role:'user', content:text});
   try{
-    const response = await fetchWithGuestAuth('/api/chat', {
+    const response = await fetchWithAuth('/api/chat', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({messages:chatMessages.slice(-12)}),
@@ -530,5 +635,4 @@ $('#newsForm')?.addEventListener('submit', e=>{
   if(v) $('#newsEmail').value = '';
 });
 
-loadDoctors();
-loadAppointments();
+initializeAuth();

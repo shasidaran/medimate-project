@@ -14,6 +14,7 @@ export async function GET(request: NextRequest) {
         email: users.email,
         name: users.name,
         isGuest: users.isGuest,
+        role: users.role,
         gender: userProfiles.gender,
         age: userProfiles.age,
         heightFeet: userProfiles.heightFeet,

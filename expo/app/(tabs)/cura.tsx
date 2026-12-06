@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { useAssistant } from '@/contexts/AssistantContext';
+import { useAuth } from '@/contexts/AuthContext';
 import {
   View,
   Text,
@@ -111,8 +112,11 @@ const QuickActionCard: React.FC<QuickActionProps> = ({ title, subtitle, icon, co
 
 export default function CuraScreen() {
   const { setCurrentScreen } = useAssistant();
+  const { user } = useAuth();
   const insets = useSafeAreaInsets();
-  const [activeTab, setActiveTab] = useState<TabType>('overview');
+  const [activeTab, setActiveTab] = useState<TabType>(() =>
+    user?.role === 'doctor' ? 'appointments' : 'overview'
+  );
   const [refreshing, setRefreshing] = useState(false);
   const [showBookingModal, setShowBookingModal] = useState(false);
 
@@ -125,6 +129,7 @@ export default function CuraScreen() {
     refetch: refetchAppointments,
     cancelAppointment,
     createAppointment,
+    updateAppointment,
   } = useAppointments();
   const { 
     medications, 
@@ -216,6 +221,14 @@ export default function CuraScreen() {
   const handleCancelAppointment = useCallback(async (id: string) => {
     await cancelAppointment.mutate({ id });
   }, [cancelAppointment]);
+
+  const handleRespondToAppointment = useCallback(async (
+    id: string,
+    status: 'accepted' | 'rejected',
+  ) => {
+    await updateAppointment.mutate({ id, status });
+    await refetchAppointments();
+  }, [refetchAppointments, updateAppointment]);
 
   const isLoading = appointmentsLoading || medicationsLoading || reportsLoading || doctorsLoading || plansLoading;
 
@@ -318,8 +331,9 @@ export default function CuraScreen() {
                   <AppointmentCard
                     appointment={appointment}
                     onEdit={() => {}}
-                    onCancel={() => handleCancelAppointment(appointment.id)}
+                    onCancel={user?.role === 'patient' ? () => handleCancelAppointment(appointment.id) : undefined}
                     onJoinCall={() => {}}
+                    onRespond={user?.role === 'doctor' ? handleRespondToAppointment : undefined}
                   />
                 </Animated.View>
               ))}
@@ -387,8 +401,9 @@ export default function CuraScreen() {
                 <AppointmentCard
                   appointment={appointment}
                   onEdit={() => {}}
-                  onCancel={() => handleCancelAppointment(appointment.id)}
+                  onCancel={user?.role === 'patient' ? () => handleCancelAppointment(appointment.id) : undefined}
                   onJoinCall={() => {}}
+                  onRespond={user?.role === 'doctor' ? handleRespondToAppointment : undefined}
                 />
               </Animated.View>
             ))}

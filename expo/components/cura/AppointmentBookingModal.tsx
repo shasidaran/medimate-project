@@ -119,8 +119,8 @@ export default function AppointmentBookingModal({
       });
 
       Alert.alert(
-        'Appointment Booked!',
-        `Your appointment with ${selectedDoctor.name} on ${formatFullDate(selectedDate)} at ${selectedTime} has been confirmed.`,
+        'Appointment Requested',
+        `Your appointment with ${selectedDoctor.name} on ${formatFullDate(selectedDate)} at ${selectedTime} is pending confirmation from the doctor.`,
         [{ text: 'OK', onPress: handleClose }]
       );
     } catch (error) {
